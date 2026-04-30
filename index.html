@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <title>ACG Dealer Portal — Private Beta | ACG Dealer Network</title>
+  <meta name="description" content="The ACG Dealer Portal is in private beta. Dealer applications open now. Returning dealers: login access is being rolled out to approved accounts.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://portal.acglass.com/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #07080C;
+      color: rgba(255,255,255,0.92);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      display: flex; flex-direction: column;
+    }
+    :root {
+      --bg: #07080C;
+      --surface: #12161F;
+      --border: rgba(255,255,255,0.08);
+      --text: rgba(255,255,255,0.92);
+      --text-muted: rgba(255,255,255,0.6);
+      --text-faint: rgba(255,255,255,0.42);
+      --accent: #E11320;
+      --accent-glow: rgba(225,19,32,0.32);
+      --gold: #C9A86A;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --serif: 'Playfair Display', Georgia, serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; }
+
+    /* Background */
+    .bg {
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(900px 500px at 75% 25%, rgba(225,19,32,0.12), transparent 60%),
+        radial-gradient(700px 600px at 15% 85%, rgba(201,168,106,0.06), transparent 60%);
+    }
+    .grid-bg {
+      position: fixed; inset: 0; z-index: 0; opacity: 0.22;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at 50% 50%, black 45%, transparent 90%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 50%, black 45%, transparent 90%);
+    }
+
+    .page {
+      position: relative; z-index: 2;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      padding: 32px clamp(20px, 3vw, 40px);
+    }
+
+    /* Top bar */
+    .top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px;
+    }
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .logo-mark {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, var(--accent), #9E0D17);
+      border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #fff; font-family: var(--mono); font-weight: 900; font-size: 14px;
+      position: relative; overflow: hidden;
+    }
+    .logo-mark::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.18), transparent 40%);
+    }
+    .logo-mark::after { content: 'D'; position: relative; z-index: 1; }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.05; }
+    .logo-text .brand { font-weight: 900; font-size: 15px; color: #fff; }
+    .logo-text .kind {
+      font-family: var(--mono); font-size: 9.5px; color: var(--text-faint);
+      letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600;
+      margin-top: 2px;
+    }
+    .back-btn {
+      padding: 10px 16px; font-weight: 600; font-size: 13px;
+      color: var(--text-muted); border: 1px solid var(--border);
+      border-radius: 100px;
+      transition: color .2s, border-color .2s;
+    }
+    .back-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.28); }
+
+    /* Main */
+    .main {
+      flex: 1;
+      display: flex; align-items: center; justify-content: center;
+      padding: 40px 0;
+    }
+    .card {
+      width: 100%; max-width: 580px;
+      background: rgba(18,22,31,0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px;
+      position: relative;
+    }
+    .card::before {
+      content: ''; position: absolute; inset: 0;
+      border-radius: 20px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(225,19,32,0.45), rgba(255,255,255,0.05) 50%, rgba(201,168,106,0.25));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      pointer-events: none;
+    }
+    @media (max-width: 560px) { .card { padding: 32px 24px; } }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--gold); font-weight: 700;
+      margin-bottom: 24px;
+      padding: 8px 14px;
+      background: rgba(201,168,106,0.08);
+      border: 1px solid rgba(201,168,106,0.3);
+      border-radius: 100px;
+    }
+    .badge .dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--gold);
+      animation: pulse 2.4s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,106,0.5); }
+      50% { box-shadow: 0 0 0 10px transparent; }
+    }
+
+    .h1 {
+      font-size: clamp(32px, 4.5vw, 52px);
+      font-weight: 900; line-height: 1.02;
+      letter-spacing: -0.03em; color: #fff;
+      margin-bottom: 20px;
+    }
+    .h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--accent); }
+
+    .body-text {
+      font-size: 16px; line-height: 1.65;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .body-text + .body-text { margin-top: 14px; }
+    .body-text strong { color: var(--text); font-weight: 600; }
+
+    .divider {
+      height: 1px; background: var(--border);
+      margin: 32px 0;
+    }
+
+    .row-label {
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--text-faint);
+      font-weight: 700; margin-bottom: 16px;
+    }
+
+    .cta-row {
+      display: flex; gap: 12px; flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 22px; background: var(--accent); color: #fff;
+      font-weight: 700; font-size: 14px; border-radius: 100px;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 16px 36px var(--accent-glow); }
+    .btn-primary svg { transition: transform .25s; }
+    .btn-primary:hover svg { transform: translateX(3px); }
+    .btn-ghost {
+      padding: 14px 20px; color: var(--text);
+      font-weight: 600; font-size: 14px; border-radius: 100px;
+      border: 1px solid var(--border);
+      transition: background .2s, border-color .2s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.28); }
+
+    /* Small return login panel */
+    .returning {
+      margin-top: 4px;
+      padding: 20px 22px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .returning-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 8px;
+    }
+    .returning-title {
+      font-size: 14.5px; font-weight: 700; color: var(--text);
+      letter-spacing: -0.005em;
+    }
+    .returning-status {
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold); font-weight: 700;
+    }
+    .returning-text {
+      font-size: 13.5px; line-height: 1.55;
+      color: var(--text-muted);
+    }
+    .returning-text a { color: var(--accent); font-weight: 600; }
+
+    /* Footer */
+    .foot {
+      padding-top: 40px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-faint);
+    }
+
+    /* Reveal */
+    [data-reveal] {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1);
+    }
+    [data-reveal].in { opacity: 1; transform: none; }
+    [data-reveal][data-delay="100"] { transition-delay: .1s; }
+    [data-reveal][data-delay="200"] { transition-delay: .2s; }
+    [data-reveal][data-delay="300"] { transition-delay: .3s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal] { opacity: 1; transform: none; transition: none; }
+      .badge .dot { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="grid-bg"></div>
+
+  <div class="page">
+    <div class="top">
+      <a class="logo" href="/" aria-label="ACG Dealer Portal home">
+        <span class="logo-mark"></span>
+        <span class="logo-text">
+          <span class="brand">ACG Dealer Portal</span>
+          <span class="kind">Private Beta · ESWindows · Euro-Wall</span>
+        </span>
+      </a>
+      <a class="back-btn" href="https://dealers.acglass.com/">← Back to dealers.acglass.com</a>
+    </div>
+
+    <div class="main">
+      <div class="card">
+        <div class="badge" data-reveal>
+          <span class="dot"></span>
+          Private Beta
+        </div>
+        <h1 class="h1" data-reveal data-delay="100">
+          The dealer portal is <em>coming soon.</em>
+        </h1>
+        <p class="body-text" data-reveal data-delay="200">
+          We're building a dedicated portal for ACG Dealer Network members — <strong>real-time ESWindows and Euro-Wall pricing, submittal tracking, order status, and shared project folders</strong>. Access is being rolled out to approved dealers in waves.
+        </p>
+
+        <div class="divider"></div>
+
+        <div class="row-label" data-reveal data-delay="200">Not a dealer yet?</div>
+        <div class="cta-row" data-reveal data-delay="300">
+          <a class="btn-primary" href="https://dealers.acglass.com/#apply">
+            Apply Now
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a class="btn-ghost" href="https://dealers.acglass.com/#forms" onclick="sessionStorage.setItem('openForm','project')">Submit a Project</a>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="returning" data-reveal data-delay="300">
+          <div class="returning-head">
+            <span class="returning-title">Already an ACG dealer?</span>
+            <span class="returning-status">By invitation</span>
+          </div>
+          <p class="returning-text">
+            Portal access is rolling out to approved accounts. If you have an onboarding invitation, check your email for the login link. Questions? Email <a href="mailto:dealers@acglass.com">dealers@acglass.com</a> or call <a href="tel:+17724867711" style="color:var(--text);">(772) 486-7711</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span>© 2026 American Commercial Glass</span>
+      <span>FL CGC #1531993</span>
+      <span>ACG Dealer Network™</span>
+    </div>
+  </div>
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
